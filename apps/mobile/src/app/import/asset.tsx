@@ -24,73 +24,61 @@ const MOCK_ASSETS: MockAsset[] = [
   {
     ticker: 'AAPL',
     name: 'Apple Inc.',
-    domain: 'apple.com',
     type: 'Stock',
   },
   {
     ticker: 'MSFT',
     name: 'Microsoft Corporation',
-    domain: 'microsoft.com',
     type: 'Stock',
   },
   {
     ticker: 'NVDA',
     name: 'NVIDIA Corporation',
-    domain: 'nvidia.com',
     type: 'Stock',
   },
   {
     ticker: 'AMZN',
     name: 'Amazon.com, Inc.',
-    domain: 'amazon.com',
     type: 'Stock',
   },
   {
     ticker: 'GOOGL',
     name: 'Alphabet Inc. (Google)',
-    domain: 'abc.xyz',
     type: 'Stock',
   },
   {
     ticker: 'META',
     name: 'Meta Platforms, Inc.',
-    domain: 'meta.com',
     type: 'Stock',
   },
   {
     ticker: 'TSLA',
     name: 'Tesla, Inc.',
-    domain: 'tesla.com',
     type: 'Stock',
   },
   {
     ticker: 'NFLX',
     name: 'Netflix, Inc.',
-    domain: 'netflix.com',
     type: 'Stock',
   },
   {
     ticker: 'DIS',
     name: 'The Walt Disney Company',
-    domain: 'thewaltdisneycompany.com',
     type: 'Stock',
   },
   {
     ticker: 'INTC',
     name: 'Intel Corporation',
-    domain: 'intel.com',
     type: 'Stock',
   },
   {
     ticker: 'SPY',
     name: 'SPDR S&P 500 ETF Trust',
-    domain: 'ssga.com',
     type: 'ETF',
   },
   {
     ticker: 'QQQ',
     name: 'Invesco QQQ Trust',
-    domain: 'invesco.com',
     type: 'ETF',
   },
 ];
@@ -158,54 +146,44 @@ export default function SelectAssetScreen() {
         keyExtractor={(item) => item.ticker}
         contentContainerStyle={styles.listContent}
         keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => {
-          const logoUrl = item.domain
-            ? `https://img.logo.dev/${item.domain}?token=${process.env.EXPO_PUBLIC_LOGO_DEV_PUBLISHABLE_KEY}`
-            : null;
-
-          return (
-            <Pressable
-              style={({ pressed }) => [
-                styles.assetRow,
-                pressed && styles.assetRowPressed,
-              ]}
-              onPress={() => handleSelectAsset(item)}
-            >
-              <View style={styles.logoWrapper}>
-                {logoUrl ? (
-                  <Image
-                    source={{ uri: logoUrl }}
-                    style={styles.logo}
-                    contentFit="contain"
-                    transition={200}
-                  />
-                ) : (
-                  <Text style={styles.fallbackInitial}>
-                    {item.ticker.slice(0, 2)}
-                  </Text>
-                )}
-              </View>
-
-              <View style={styles.infoWrapper}>
-                <View style={styles.tickerRow}>
-                  <Text style={styles.ticker}>{item.ticker}</Text>
-                  <View style={styles.tag}>
-                    <Text style={styles.tagText}>{item.type}</Text>
-                  </View>
-                </View>
-                <Text style={styles.name} numberOfLines={1}>
-                  {item.name}
-                </Text>
-              </View>
-
-              <MaterialCommunityIcons
-                name="chevron-right"
-                size={22}
-                color="#cbd5e1"
+        renderItem={({ item }) => (
+          <Pressable
+            style={({ pressed }) => [
+              styles.assetRow,
+              pressed && styles.assetRowPressed,
+            ]}
+            onPress={() => handleSelectAsset(item)}
+          >
+            <View style={styles.logoWrapper}>
+              <Image
+                source={{
+                  uri: `https://img.logo.dev/ticker/${item.ticker}?token=${process.env.EXPO_PUBLIC_LOGO_DEV_PUBLISHABLE_KEY}`,
+                }}
+                style={styles.logo}
+                contentFit="contain"
+                transition={200}
               />
-            </Pressable>
-          );
-        }}
+            </View>
+
+            <View style={styles.infoWrapper}>
+              <View style={styles.tickerRow}>
+                <Text style={styles.ticker}>{item.ticker}</Text>
+                <View style={styles.tag}>
+                  <Text style={styles.tagText}>{item.type}</Text>
+                </View>
+              </View>
+              <Text style={styles.name} numberOfLines={1}>
+                {item.name}
+              </Text>
+            </View>
+
+            <MaterialCommunityIcons
+              name="chevron-right"
+              size={22}
+              color="#cbd5e1"
+            />
+          </Pressable>
+        )}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <MaterialCommunityIcons
