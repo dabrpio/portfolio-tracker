@@ -16,6 +16,7 @@ export function useCreateAccount() {
         (old = []) => [...old, newAccount],
       );
       queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['positions'] });
     },
   });
 }

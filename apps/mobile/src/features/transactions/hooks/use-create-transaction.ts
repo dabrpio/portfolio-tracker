@@ -11,6 +11,7 @@ export function useCreateTransaction() {
     onSuccess: (_newTransaction: Transaction) => {
       queryClient.invalidateQueries({ queryKey: ['transactions'] });
       queryClient.invalidateQueries({ queryKey: ['accounts'] });
+      queryClient.invalidateQueries({ queryKey: ['positions'] });
     },
   });
 }
