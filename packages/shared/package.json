@@ -8,6 +8,7 @@
     "./accounts": "./src/accounts.ts",
     "./brokers": "./src/brokers.ts",
     "./currencies": "./src/currencies.ts",
+    "./positions": "./src/positions.ts",
     "./transactions": "./src/transactions.ts"
   },
   "scripts": {
