@@ -8,5 +8,6 @@ import { TransactionsService } from './transactions.service.js';
   imports: [AuthModule],
   controllers: [TransactionsController],
   providers: [TransactionsService],
+  exports: [TransactionsService],
 })
 export class TransactionsModule {}
