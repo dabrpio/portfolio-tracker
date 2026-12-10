@@ -43,3 +43,6 @@ apps/mobile/android/
 .env
 .env.*
 !.env.example
+
+# Turborepo
+.turbo/
